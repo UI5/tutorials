@@ -16,7 +16,6 @@ jQuery.sap.require("sap.ui.core.mvc.Controller");
 jQuery.sap.require("sap.ui.model.Filter");
 jQuery.sap.require("sap.ui.model.FilterOperator");
 jQuery.sap.require("sap.ui.model.json.JSONModel");
-jQuery.sap.require("sap.ui.core.BarColor");
 jQuery.sap.require("sap.ui.demo.todo.util.Helper");
 sap.ui.controller("sap.ui.demo.todo.controller.App", {
     // controller code

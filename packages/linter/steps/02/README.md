@@ -10,7 +10,7 @@ ui5lint
 
 ## 2.2 What the UI5 Linter Finds
 
-The UI5 linter should detect **53 problems** (41 errors, 12 warnings) spread across these categories:
+The UI5 linter should detect **52 problems** (40 errors, 12 warnings) spread across these categories:
 
 ### Deprecated APIs (`no-deprecated-api`)
 - `jQuery.sap.declare()`: legacy module declaration

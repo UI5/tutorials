@@ -2,9 +2,9 @@
 
 Now that the app is clean, let's make sure it stays that way. Wiring UI5 linter into your daily workflow and CI pipeline means issues get caught early, before they build up into another big migration.
 
-## 6.1 Add Lint Scripts to `package.json`
+## 6.1 Add a Fix Script to `package.json`
 
-Add convenience scripts so you and your team have a consistent way to run the UI5 linter:
+The starter app already has a `lint` script that runs ESLint and the UI5 linter together. Add a companion `lint:fix` script so there is a consistent, documented way to invoke autofix:
 
 ```json
 {
@@ -15,7 +15,7 @@ Add convenience scripts so you and your team have a consistent way to run the UI
 }
 ```
 
-Then run them with:
+Run them with:
 
 ```bash
 npm run lint       # check for issues

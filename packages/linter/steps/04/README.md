@@ -8,7 +8,7 @@ Run UI5 linter with the `--fix` flag to automatically apply fixes:
 ui5lint --fix
 ```
 
-You'll still see **43 problems** after this. Not everything can be fixed automatically. Let's look at what changed first.
+You'll still see **42 problems** after this. Not everything can be fixed automatically. Let's look at what changed first.
 
 ## 4.2 What Changed
 
