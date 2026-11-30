@@ -12,11 +12,12 @@
     /* Backgrounds */
     --bg-page:             #F5F4F0;
     --bg-content:          #FFFFFF;
+    --bg-header:           #FFFFFF;
     --bg-code:             #E8EBF0;
 
     /* Text */
     --text-body:           #333333;
-    --text-muted:          #666666;
+    --text-muted:          #333333;
 
     /* Borders */
     --border-subtle:       #E0DDD5;
@@ -41,19 +42,20 @@
     :root {
         --brand-orange:        #FF7A33;
         --brand-orange-hover:  #FF9655;
-        --brand-navy:          #C8CCFF;
+        --brand-navy:          #F4F1EC;
 
         --bg-page:             #0F111A;
-        --bg-content:          #1A1D2E;
+        --bg-content:          #111143;
+        --bg-header:           #252D52;
         --bg-code:             #0D0F18;
 
         --text-body:           #C8CCE0;
-        --text-muted:          #888AAA;
+        --text-muted:          #C8CCE0;
 
         --border-subtle:       #2E3250;
         --border-accent:       var(--brand-orange);
 
-        --active-bg:           #1A1D2E;
+        --active-bg:           #111143;
         --active-color:        #C8CCFF;
         --active-border:       var(--brand-orange);
         --inactive-bg:         #0F111A;
@@ -97,7 +99,7 @@ html, body {
    ============================================================ */
 
 .site-header-custom {
-    background-color: var(--bg-content);
+    background-color: var(--bg-header);
     border-bottom: 3px solid var(--brand-orange);
     padding: 0 2rem;
     position: sticky;
@@ -166,13 +168,13 @@ html, body {
 
 .markdown-body h1 {
     font-size: 2rem;
-    border-bottom: 2px solid var(--border-subtle) !important;
+    border-bottom: none !important;
     padding-bottom: 0.5rem;
 }
 
 .markdown-body h2 {
     font-size: 1.45rem;
-    border-bottom: 1px solid var(--border-subtle) !important;
+    border-bottom: none !important;
     padding-bottom: 0.35rem;
 }
 
