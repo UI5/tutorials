@@ -102,7 +102,7 @@ The `tap="onClearCompleted"` attribute should become `press=".onClearCompleted"`
 + press="onClearCompleted"   ← Still missing the "." prefix!
 ```
 
-The `.` prefix tells UI5 that the handler is a method on the controller. The UI5 linter can only safely add it when the controller uses the modern `sap.ui.define()` pattern. Since `App.controller.js` still uses `sap.ui.controller()` (line 11), the UI5 linter skips this part.
+The `.` prefix tells the UI5 runtime that the handler is a method on the controller. The UI5 linter can only safely add it when the controller uses the modern `sap.ui.define()` pattern. Since `App.controller.js` still uses `sap.ui.controller()` (line 10), the UI5 linter skips this part.
 
 Once you migrate the controller to `sap.ui.define()` in Step 5.1 and run autofix again, the `.` prefix will be added automatically. **Order matters.**
 

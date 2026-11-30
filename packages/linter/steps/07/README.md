@@ -1,31 +1,31 @@
 # Step 7: Appendix
 
-This is a reference table of all 53 legacy findings in the demo app, organized by file. Useful if you want to understand the full picture before diving into the fixes.
+This is a reference table of all 52 legacy findings in the demo app, organized by file. Useful if you want to understand the full picture before diving into the fixes.
 
-## Controller Issues ([`webapp/controller/App.controller.js`](../../assets/linter-app/webapp/controller/App.controller.js)) (30 findings)
+## Controller Issues ([`webapp/controller/App.controller.js`](../../assets/linter-app/webapp/controller/App.controller.js)) (29 findings)
 
 | Line | Legacy Pattern | Rule |
 |------|----------------|------|
 | 1 | `jQuery.sap.declare()` | no-deprecated-api |
-| 3-10 | `jQuery.sap.require()` (8 occurrences) | no-deprecated-api |
-| 11 | `sap.ui.controller()` instead of `Controller.extend()` | no-deprecated-api, no-globals |
-| 16 | Direct access to `sap.ui.core.BarColor` | no-globals |
-| 19 | `jQuery.sap.getModulePath()` | no-deprecated-api |
-| 22 | `jQuery.sap.log.info()` | no-deprecated-api |
-| 27 | `jQuery.sap.extend()` | no-deprecated-api |
-| 27 | `sap.ui.Device.browser.mobile` global access | no-globals |
-| 29 | `new sap.ui.model.json.JSONModel()` global access | no-globals |
-| 33 | `jQuery()` for DOM selection | no-globals |
-| 34 | `avatarDOM.control()` | no-deprecated-api |
-| 35 | `sap.ui.demo.todo.util.Helper` global access | no-globals |
-| 119 | `sap.ui.model.Filter` global access | no-globals |
-| 119 | `sap.ui.model.FilterOperator.Contains` global access | no-globals |
-| 137, 140 | `sap.ui.model.Filter` global access (2×) | no-globals |
-| 137, 140 | `sap.ui.model.FilterOperator.EQ` global access (2×) | no-globals |
-| 151 | `sap.ui.getCore()` global access | no-globals |
-| 151 | `sap.ui.getCore()` deprecated API | no-deprecated-api |
-| 151 | `Core.byId()` deprecated API | no-deprecated-api |
-| 165 | `jQuery.sap.formatMessage()` | no-deprecated-api |
+| 3-9 | `jQuery.sap.require()` (7 occurrences) | no-deprecated-api |
+| 10 | `sap.ui.controller()` instead of `Controller.extend()` | no-deprecated-api, no-globals |
+| 15 | Direct access to `sap.ui.core.BarColor` | no-globals |
+| 18 | `jQuery.sap.getModulePath()` | no-deprecated-api |
+| 21 | `jQuery.sap.log.info()` | no-deprecated-api |
+| 26 | `jQuery.sap.extend()` | no-deprecated-api |
+| 26 | `sap.ui.Device.browser.mobile` global access | no-globals |
+| 28 | `new sap.ui.model.json.JSONModel()` global access | no-globals |
+| 32 | `jQuery()` for DOM selection | no-globals |
+| 33 | `avatarDOM.control()` | no-deprecated-api |
+| 34 | `sap.ui.demo.todo.util.Helper` global access | no-globals |
+| 118 | `sap.ui.model.Filter` global access | no-globals |
+| 118 | `sap.ui.model.FilterOperator.Contains` global access | no-globals |
+| 136, 139 | `sap.ui.model.Filter` global access (2×) | no-globals |
+| 136, 139 | `sap.ui.model.FilterOperator.EQ` global access (2×) | no-globals |
+| 150 | `sap.ui.getCore()` global access | no-globals |
+| 150 | `sap.ui.getCore()` deprecated API | no-deprecated-api |
+| 150 | `Core.byId()` deprecated API | no-deprecated-api |
+| 164 | `jQuery.sap.formatMessage()` | no-deprecated-api |
 
 ## Utility Issues ([`webapp/util/Helper.js`](../../assets/linter-app/webapp/util/Helper.js)) (2 findings)
 

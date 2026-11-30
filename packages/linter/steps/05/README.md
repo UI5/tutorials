@@ -56,7 +56,6 @@ sap.ui.define([
 5. **Enums come from a library import:** `sap.ui.core.BarColor` becomes `coreLibrary.BarColor`
 6. **No `jquery.sap.global`:** this pseudo-module is no longer needed
 
----
 
 ## 5.2 Fix: Global Variable Access and Deprecated APIs
 
@@ -91,7 +90,6 @@ onAfterRendering() {
 - **`Helper`** is already in scope from the `sap.ui.define()` import, so use it directly.
 
 Run `ui5lint` again to confirm the `onAfterRendering()` findings are resolved, then start the app and check that the avatar image still loads correctly. Other controller findings are expected at this point; the next section's autofix run addresses them.
----
 
 ## 5.3 Run Autofix Again
 
@@ -119,7 +117,6 @@ The event handler now has the `.` prefix:
 
 This is the core pattern for modernizing a legacy codebase: **manual fix, autofix, repeat** until the UI5 linter is clean.
 
----
 
 <details markdown="1">
 <summary><strong>Click to reveal the complete migrated App.controller.js</strong></summary>
@@ -292,7 +289,6 @@ Update [`webapp/index.html`](../../assets/linter-app/webapp/index.html):
 + data-sap-ui-theme="sap_horizon"
 ```
 
----
 
 ## 5.5 Fix: Deprecated Library
 
@@ -310,7 +306,6 @@ Remove it from both places it appears.
 - name: sap.ui.commons
 ```
 
----
 
 ## 5.6 Fix: Manifest Version
 
@@ -368,7 +363,6 @@ Run the scoped check one more time to confirm the manifest is clean:
 ui5lint webapp/manifest.json
 ```
 
----
 
 <details markdown="1">
 <summary><strong>Click to reveal the complete migrated manifest.json</strong></summary>
@@ -436,7 +430,6 @@ ui5lint webapp/manifest.json
 
 </details>
 
----
 
 ## 5.7 Fix: Unsafe Inline Script (CSP Compliance)
 
@@ -478,7 +471,6 @@ Then reference it in [`webapp/index.html`](../../assets/linter-app/webapp/index.
 <script src="config.js"></script>
 ```
 
----
 
 ## 5.8 Fix: Migrate to Test Starter
 
@@ -491,12 +483,12 @@ best practices, please migrate to the Test Starter concept.
 
 The Test Starter concept replaces the old QUnit bootstrap boilerplate with a minimal, standardized setup that is fully CSP compliant. Read more in the [Test Starter documentation](https://ui5.sap.com/#/topic/032be2cb2e1d4115af20862673bedcdb) or the [introduction blog post](https://community.sap.com/t5/technology-blog-posts-by-sap/simplify-your-test-setup-introducing-the-test-starter-concept-for-your-ui5/ba-p/14303076).
 
-**Before ([`webapp/test/unit/legacyTests.qunit.js`](../../assets/linter-app/webapp/test/unit/legacyTests.qunit.js)):**
+**Before ([`webapp/test/unit/unitTests.qunit.js`](../../assets/linter-app/webapp/test/unit/unitTests.qunit.js)):**
 ```javascript
 QUnit.config.autostart = false;
 
 sap.ui.require([
-    "sap/ui/demo/todo/test/unit/controller/App.controller"
+    "sap/ui/demo/todo/test/unit/AllTests.qunit"
 ], function() {
     "use strict";
     QUnit.start();
@@ -574,11 +566,18 @@ sap.ui.define(() => {
 });
 ```
 
-4. Delete `legacyTests.qunit.html` and `legacyTests.qunit.js`. They are no longer needed.
+4. Replace [`webapp/test/unitTests.qunit.js`](../../assets/linter-app/webapp/test/unitTests.qunit.js):
 
-5. Start the server and open [`http://localhost:8080/test/testsuite.qunit.html`](http://localhost:8080/test/testsuite.qunit.html), press **Run All**, and confirm all 10 tests pass.
+```javascript
+sap.ui.define([
+	"./controller/App.controller"
+]);
+```
 
----
+5. Delete `webapp/test/unit/allTests.qunit.js` and `webapp/test/unit/unitTests.qunit.html`. They are no longer needed.
+
+6. Start the server and open [`http://localhost:8080/test/testsuite.qunit.html`](http://localhost:8080/test/testsuite.qunit.html), press **Run All**, and confirm all 10 tests pass.
+
 
 ## 5.9 Fix Helper Module (Try It Yourself!)
 
@@ -649,7 +648,6 @@ You can also target a single line:
 
 For more details, see the [UI5 linter documentation](https://github.com/UI5/linter?tab=readme-ov-file#directives).
 
----
 
 ## 5.10 Verify Everything Is Clean
 

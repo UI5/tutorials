@@ -28,6 +28,19 @@ UI5 linter rules fall into a few groups. Some rules support **autofix**, meaning
 |------|-------------|--------------|
 | `no-ambiguous-event-handler` | Ambiguous event handler names | Yes |
 
+### HTML / Bootstrap Rules
+
+| Rule | Description | Auto-fixable |
+|------|-------------|--------------|
+| `no-deprecated-theme` | Deprecated UI5 theme names | No |
+| `csp-unsafe-inline-script` | Inline `<script>` blocks that violate Content Security Policy | No |
+
+### Test Configuration Rules
+
+| Rule | Description | Auto-fixable |
+|------|-------------|--------------|
+| `prefer-test-starter` | Legacy QUnit bootstrap setup that is superseded by the Test Starter concept | No |
+
 The full list of rules and their details lives in the documentation:
 - [UI5 linter: Rules Documentation](https://github.com/UI5/linter/blob/main/docs/Rules.md)
 - [UI5 linter: Scope of Autofix Documentation](https://github.com/UI5/linter/blob/main/docs/Scope-of-Autofix.md)
@@ -36,7 +49,9 @@ The full list of rules and their details lives in the documentation:
 
 - **Deprecated APIs and global variables** will be removed in a future major OpenUI5 version, so apps that use them will eventually break.
 - **Sync loading** blocks the browser, hurts performance, and can cause problems with strict Content Security Policies.
-- **Deprecated libraries** no longer receive updates and will be removed in a future major OpenUI5 version.
+- **Deprecated libraries and themes** no longer receive updates and will be removed in a future major OpenUI5 version.
+- **Inline scripts** are a security risk and are blocked by a strict Content Security Policy.
+- **Legacy test setup** adds unnecessary boilerplate and is not compliant with UI5 2.x best practices.
 
 ***
 

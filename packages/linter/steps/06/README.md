@@ -26,9 +26,16 @@ npm run lint:fix   # auto-fix what's possible
 
 Add a lint step to your CI pipeline to block merges that introduce new findings. Use the `lint` npm script rather than calling `ui5lint` directly. This keeps the UI5 linter version pinned via `package-lock.json` and avoids needing a global install in the CI environment.
 
-For example, in a [GitHub Actions](https://docs.github.com/en/actions) workflow:
+The UI5 linter exits with a non-zero status code when it finds problems, so the pipeline step fails automatically — no extra configuration is needed to block a merge.
+
+Use `npm ci` instead of `npm install` in CI. It installs exactly what is in `package-lock.json` without modifying it, which makes builds reproducible and faster.
+
+For example, a [GitHub Actions](https://docs.github.com/en/actions) workflow:
 
 ```yaml
+- name: Install dependencies
+  run: npm ci
+
 - name: Run linter checks
   run: npm run lint
 ```

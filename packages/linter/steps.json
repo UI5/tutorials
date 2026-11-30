@@ -13,7 +13,7 @@
       "n": 2,
       "id": "02",
       "title": "Running UI5 Linter",
-      "description": "Run the UI5 linter for the first time, explore the 53 findings in the legacy demo app, and use the --details flag to understand each issue."
+      "description": "Run the UI5 linter for the first time, explore the 52 findings in the legacy demo app, and use the --details flag to understand each issue."
     },
     {
       "n": 3,
@@ -43,7 +43,7 @@
       "n": 7,
       "id": "07",
       "title": "Appendix: Legacy Patterns Reference",
-      "description": "Full reference table of all 53 legacy findings in the demo app, organized by file."
+      "description": "Full reference table of all 52 legacy findings in the demo app, organized by file."
     }
   ]
 }
