@@ -132,7 +132,7 @@ function removeTSfromUI5YAML(ui5yaml) {
 		// so the global language switch is suppressed via a hidden marker the
 		// client-side runtime (assets/js/custom.js) checks for.
 		const marker = languageToggle ? "" : `<div data-no-language-toggle hidden></div>\n\n`;
-		let content = `---\ntitle: ${title}\npermalink: ${permalink}\n---\n\n${marker}${breadcrumb}${readFileSync(file, { encoding: "utf8"})}`;
+		let content = `---\nlayout: default\ntitle: ${title}\npermalink: ${permalink}\n---\n\n${marker}${breadcrumb}${readFileSync(file, { encoding: "utf8"})}`;
 		content = content.replace(/README\.md/g, "index.html");
 		content = content.replace(/\.\/packages\//g, "./");
 		content = content.replace(/\[LICENSE\]\([\.\/\w]*\)/g, "[LICENSE](https://github.com/UI5/tutorials/blob/-/LICENSE)");
@@ -149,6 +149,13 @@ function removeTSfromUI5YAML(ui5yaml) {
 	includes.forEach((asset) => {
 		mkdirSync(dirname(join(cwd, `dist/_includes/${asset}`)), { recursive: true });
 		copyFileSync(join(cwd, "_includes", asset), join(cwd, `dist/_includes/${asset}`));
+	});
+
+	console.log(`  🌅 Copying _layouts....`);
+	const layouts = fg.globSync(["**/*"], { cwd: join(cwd, "_layouts") });
+	layouts.forEach((asset) => {
+		mkdirSync(dirname(join(cwd, `dist/_layouts/${asset}`)), { recursive: true });
+		copyFileSync(join(cwd, "_layouts", asset), join(cwd, `dist/_layouts/${asset}`));
 	});
 
 	console.log(`  🌅 Copying root assets....`);
