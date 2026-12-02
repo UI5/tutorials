@@ -142,6 +142,8 @@ html, body {
     background-color: var(--bg-content);
     padding: 2.5rem 3rem !important;
     min-height: calc(100vh - 60px);
+    margin-right: auto !important;
+    margin-left: auto !important;
 }
 
 @media (max-width: 720px) {
@@ -219,6 +221,113 @@ html, body {
     background-color: transparent !important;
     border: none !important;
     color: inherit !important;
+}
+
+/* ============================================================
+   Rouge / Pygments syntax highlighting — dark mode
+   Class names as output by Jekyll's Rouge highlighter.
+   ============================================================ */
+
+/* Base text color inside highlight blocks */
+.markdown-body .highlight code { color: #c9d1d9; }
+
+/* Keywords (.k, .kc, .kd, .kn, .kp, .kr, .kt) */
+.markdown-body .highlight .k,
+.markdown-body .highlight .kc,
+.markdown-body .highlight .kd,
+.markdown-body .highlight .kn,
+.markdown-body .highlight .kp,
+.markdown-body .highlight .kr,
+.markdown-body .highlight .kt { color: #ff7b72; }
+
+/* Strings (.s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx) */
+.markdown-body .highlight .s,
+.markdown-body .highlight .s1,
+.markdown-body .highlight .s2,
+.markdown-body .highlight .sb,
+.markdown-body .highlight .sc,
+.markdown-body .highlight .sd,
+.markdown-body .highlight .se,
+.markdown-body .highlight .sh,
+.markdown-body .highlight .si,
+.markdown-body .highlight .sx { color: #a5d6ff; }
+
+/* Numbers (.m, .mf, .mh, .mi, .mo) */
+.markdown-body .highlight .m,
+.markdown-body .highlight .mf,
+.markdown-body .highlight .mh,
+.markdown-body .highlight .mi,
+.markdown-body .highlight .mo { color: #79c0ff; }
+
+/* Comments (.c, .c1, .cm, .cp, .cs) */
+.markdown-body .highlight .c,
+.markdown-body .highlight .c1,
+.markdown-body .highlight .cm,
+.markdown-body .highlight .cp,
+.markdown-body .highlight .cs { color: #8b949e; font-style: italic; }
+
+/* Names / identifiers (.n, .na, .nb, .nc, .nd, .ne, .nf, .ni, .nl, .nn, .no, .nt, .nv) */
+.markdown-body .highlight .na { color: #79c0ff; } /* attribute names */
+.markdown-body .highlight .nb { color: #cae8ff; } /* built-in names */
+.markdown-body .highlight .nc { color: #f0f6fc; } /* class names */
+.markdown-body .highlight .nd { color: #d2a8ff; } /* decorator names */
+.markdown-body .highlight .nf { color: #d2a8ff; } /* function names */
+.markdown-body .highlight .ni { color: #ffa657; } /* entity names */
+.markdown-body .highlight .nl { color: #79c0ff; } /* label names */
+.markdown-body .highlight .nt { color: #7ee787; } /* tag names */
+.markdown-body .highlight .nv { color: #ffa657; } /* variable names */
+
+/* Operators and punctuation */
+.markdown-body .highlight .o  { color: #f8f8f2; } /* operators */
+.markdown-body .highlight .p  { color: #f8f8f2; } /* punctuation */
+
+/* Other */
+.markdown-body .highlight .err { color: #f85149; } /* errors */
+.markdown-body .highlight .w   { color: #c9d1d9; } /* whitespace */
+
+/* Light mode overrides */
+@media (prefers-color-scheme: light) {
+    .markdown-body .highlight code { color: #24292f; }
+    .markdown-body .highlight .k,
+    .markdown-body .highlight .kc,
+    .markdown-body .highlight .kd,
+    .markdown-body .highlight .kn,
+    .markdown-body .highlight .kp,
+    .markdown-body .highlight .kr,
+    .markdown-body .highlight .kt { color: #cf222e; }
+    .markdown-body .highlight .s,
+    .markdown-body .highlight .s1,
+    .markdown-body .highlight .s2,
+    .markdown-body .highlight .sb,
+    .markdown-body .highlight .sc,
+    .markdown-body .highlight .sd,
+    .markdown-body .highlight .se,
+    .markdown-body .highlight .sh,
+    .markdown-body .highlight .si,
+    .markdown-body .highlight .sx { color: #0a3069; }
+    .markdown-body .highlight .m,
+    .markdown-body .highlight .mf,
+    .markdown-body .highlight .mh,
+    .markdown-body .highlight .mi,
+    .markdown-body .highlight .mo { color: #0550ae; }
+    .markdown-body .highlight .c,
+    .markdown-body .highlight .c1,
+    .markdown-body .highlight .cm,
+    .markdown-body .highlight .cp,
+    .markdown-body .highlight .cs { color: #57606a; font-style: italic; }
+    .markdown-body .highlight .na { color: #0550ae; }
+    .markdown-body .highlight .nb { color: #24292f; }
+    .markdown-body .highlight .nc { color: #6639ba; }
+    .markdown-body .highlight .nd { color: #6639ba; }
+    .markdown-body .highlight .nf { color: #8250df; }
+    .markdown-body .highlight .ni { color: #953800; }
+    .markdown-body .highlight .nl { color: #0550ae; }
+    .markdown-body .highlight .nt { color: #116329; }
+    .markdown-body .highlight .nv { color: #953800; }
+    .markdown-body .highlight .o  { color: #24292f; }
+    .markdown-body .highlight .p  { color: #24292f; }
+    .markdown-body .highlight .err { color: #82071e; }
+    .markdown-body .highlight .w   { color: #24292f; }
 }
 
 /* ============================================================
