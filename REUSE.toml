@@ -9,3 +9,10 @@ path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 SAP SE or an SAP affiliate company and UI5 Tutorials contributors"
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "assets/js/anchor.min.js"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Bryan Braun"
+SPDX-License-Identifier = "MIT"
+SPDX-FileComment = "these files belong to: AnchorJS"
