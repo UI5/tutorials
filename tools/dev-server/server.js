@@ -111,13 +111,21 @@ function breadcrumbFor(cwd, reqPath) {
 	);
 }
 
-/** Preserve the upstream language-toggle marker for documentation-only tutorials. */
+/** Returns the language-toggle suppression marker when the page has no TS/JS variants. */
 function languageToggleMarkerFor(cwd, reqPath) {
+	// Root page has no code variants.
+	if (reqPath === "/" || reqPath === "/README.md") {
+		return `<div data-no-language-toggle hidden></div>\n`;
+	}
 	const match = reqPath.match(/^\/packages\/([^/]+)\//);
 	if (!match) {
 		return "";
 	}
-	const stepsJson = resolveFile(cwd, join(cwd, "packages", match[1], "steps.json"));
+	const slug = match[1];
+	// Always resolve steps.json so the symlink-escape check runs (throws 403 for
+	// out-of-checkout symlinks regardless of whether we use the parsed value).
+	const stepsJson = resolveFile(cwd, join(cwd, "packages", slug, "steps.json"));
+	// Documentation-only tutorials suppress the toggle on all their pages.
 	if (stepsJson && statSync(stepsJson).isFile()) {
 		try {
 			if (JSON.parse(readFileSync(stepsJson, { encoding: "utf-8" })).sources === false) {
