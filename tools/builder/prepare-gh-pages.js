@@ -141,7 +141,7 @@ function removeTSfromUI5YAML(ui5yaml) {
 	}
 
 	copyFileSync(join(cwd, "README.md"), join(cwd, "dist/index.md"));
-	rewriteLinks(join(cwd, "dist/index.md"));
+	rewriteLinks(join(cwd, "dist/index.md"), false);
 	copyFileSync(join(cwd, "404.html"), join(cwd, "dist/404.html"));
 
 	console.log(`  🌅 Copying _includes....`);

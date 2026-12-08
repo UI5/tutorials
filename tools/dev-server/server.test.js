@@ -168,6 +168,17 @@ test("preserves language-toggle behavior for documentation-only tutorials", asyn
 	}
 });
 
+test("suppresses language-toggle on root and tutorial overview pages", async () => {
+	for (const path of ["/"]) {
+		const result = await request(path);
+		assert.equal(result.status, 200);
+		assert.ok(result.body.includes("data-no-language-toggle"), `expected toggle suppressed for ${path}`);
+	}
+	const stepResult = await request("/packages/walkthrough/steps/09/README.md");
+	assert.equal(stepResult.status, 200);
+	assert.ok(!stepResult.body.includes("data-no-language-toggle"), "expected toggle shown on step pages");
+});
+
 test("missing paths stay 404 and double-encoded paths are not decoded twice", async () => {
 	assert.equal((await request("/missing.txt")).status, 404);
 	// The static dependency route must not implicitly follow index.html symlinks.
